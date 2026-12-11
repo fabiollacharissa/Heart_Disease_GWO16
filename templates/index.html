@@ -4,111 +4,665 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Heart Disease Prediction | GWO</title>
+    <title>HeartCare AI | Heart Disease Prediction</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
+        :root {
+            --navy: #14294e;
+            --blue: #315b91;
+            --pink: #e94788;
+            --purple: #9c368e;
+            --bg: #f5f7fb;
+            --text: #263650;
+            --muted: #8290a5;
+            --border: #e8edf4;
+        }
+
         * {
+            margin: 0;
+            padding: 0;
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f3f6fb;
-            color: #243247;
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
         }
 
-        header {
-            background: #173b67;
+        a {
+            text-decoration: none;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 235px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            background: #101f3d;
             color: white;
-            padding: 35px 20px;
-            text-align: center;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
         }
 
-        header h1 {
-            margin: 0 0 10px;
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 48px;
+            padding: 0 8px;
         }
 
-        header p {
-            margin: 0;
-            color: #d9e7f7;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: 35px auto;
-            padding: 30px;
-            background: white;
-            border-radius: 14px;
-            box-shadow: 0 5px 20px rgba(0,0,0,.06);
-        }
-
-        .grid {
+        .brand-icon {
+            width: 42px;
+            height: 42px;
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
+            place-items: center;
+            background: linear-gradient(135deg, #ed4389, #9b358c);
+            border-radius: 12px;
+            font-size: 22px;
         }
 
-        label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 8px;
+        .brand-name {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 16px;
         }
 
-        input, select {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ccd5e0;
-            border-radius: 7px;
-            font-size: 15px;
+        .brand-subtitle {
+            font-size: 9px;
+            color: #aabbd4;
+            letter-spacing: 1px;
+        }
+
+        .nav-label {
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            color: #8295b4;
+            margin: 0 10px 14px;
+            font-weight: 700;
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-menu a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px;
+            border-radius: 9px;
+            color: #c2cde0;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            background: rgba(255,255,255,.12);
+            color: white;
+        }
+
+        .nav-icon {
+            width: 20px;
+            text-align: center;
+            font-size: 17px;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            border-top: 1px solid rgba(255,255,255,.12);
+            padding: 18px 10px 0;
+            color: #9eafc9;
+            font-size: 10px;
+            line-height: 1.8;
+        }
+
+        /* MAIN */
+        .main {
+            margin-left: 235px;
+            padding: 30px 38px 40px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .topbar small {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .topbar h2 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--navy);
+            font-size: 19px;
+        }
+
+        .status {
             background: white;
+            border: 1px solid var(--border);
+            padding: 9px 14px;
+            border-radius: 30px;
+            font-size: 10px;
+            color: #5c6c82;
         }
 
-        button {
+        .status span {
+            color: #20b77e;
+            margin-right: 5px;
+        }
+
+        /* HERO BANNER */
+        .hero {
+            min-height: 330px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 18px;
+            background: linear-gradient(115deg, #0b1934, #173b6a);
+            display: flex;
+            align-items: center;
+            padding: 42px;
+            box-shadow: 0 12px 30px rgba(18, 39, 75, .15);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 500px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(233,71,136,.15);
+            border: 1px solid rgba(255,255,255,.15);
+            color: #ff9fc5;
+            padding: 7px 13px;
+            border-radius: 30px;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 17px;
+        }
+
+        .hero h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(32px, 4vw, 47px);
+            line-height: 1.15;
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 span {
+            color: #ff69a4;
+        }
+
+        .hero h3 {
+            color: #dce8fa;
+            font-size: 14px;
+            margin-bottom: 13px;
+        }
+
+        .hero p {
+            color: #c3d0e4;
+            font-size: 12px;
+            line-height: 1.8;
+            max-width: 390px;
+        }
+
+        .hero-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 23px;
+            border-radius: 30px;
+            background: linear-gradient(90deg, #ef4389, #a32d91);
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            transition: .2s;
+        }
+
+        .hero-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .hero-art {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 55%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .hero-art img {
             width: 100%;
-            margin-top: 25px;
+            height: 100%;
+            object-fit: cover;
+            object-position: right center;
+        }
+
+        .hero-art::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                90deg,
+                #10254b 0%,
+                rgba(16,37,75,.25) 35%,
+                transparent 100%
+            );
+        }
+
+        /* SECTION */
+        .section-heading {
+            margin: 34px 0 20px;
+        }
+
+        .eyebrow {
+            color: var(--pink);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 7px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 21px;
+            color: var(--navy);
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.7;
+            margin-top: 7px;
+        }
+
+        /* CONTENT GRID */
+        .content-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(230px, .85fr);
+            gap: 20px;
+            align-items: start;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 24px;
+            box-shadow: 0 8px 25px rgba(20,40,75,.05);
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .card-title-icon {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            background: #fff0f6;
+            color: var(--pink);
+            border-radius: 11px;
+            font-size: 19px;
+        }
+
+        .card-title h3 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--navy);
+            font-size: 14px;
+        }
+
+        .card-title p {
+            font-size: 10px;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        /* FORM */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 17px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-group label {
+            font-size: 11px;
+            font-weight: 700;
+            color: #485a73;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            height: 42px;
+            border: 1px solid #e1e7f0;
+            background: #fbfcfe;
+            border-radius: 8px;
+            padding: 0 11px;
+            outline: none;
+            color: var(--text);
+            font-size: 11px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--pink);
+            box-shadow: 0 0 0 3px rgba(233,71,136,.09);
+        }
+
+        .form-group input::placeholder {
+            color: #a6b0bf;
+        }
+
+        .submit-button {
+            width: 100%;
+            margin-top: 23px;
             padding: 14px;
             border: none;
-            border-radius: 8px;
-            background: #245b91;
-            color: white;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        button:hover {
-            background: #173b67;
-        }
-
-        .result {
-            margin-top: 25px;
-            padding: 20px;
             border-radius: 9px;
-            background: #eaf3fc;
-            text-align: center;
+            color: white;
+            background: linear-gradient(90deg, #ed4389, #a32d91);
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .2s;
         }
 
-        .error {
-            margin-top: 20px;
-            color: #b42318;
+        .submit-button:hover {
+            transform: translateY(-2px);
         }
 
-        .note {
-            margin-top: 25px;
-            color: #64748b;
-            font-size: 13px;
+        /* RIGHT PANEL */
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 17px;
+        }
+
+        .info-dark {
+            padding: 23px;
+            border-radius: 15px;
+            background: linear-gradient(145deg, #10254b, #1b477b);
+            color: white;
+        }
+
+        .info-dark .eyebrow {
+            color: #ff9fc5;
+        }
+
+        .info-dark h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            line-height: 1.5;
+            margin: 12px 0;
+        }
+
+        .info-dark p {
+            color: #c6d4e9;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .info-white {
+            background: white;
+            padding: 22px;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            box-shadow: 0 8px 25px rgba(20,40,75,.05);
+        }
+
+        .info-white h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            color: var(--navy);
+            margin-bottom: 15px;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-item .icon {
+            font-size: 16px;
+        }
+
+        .info-item strong {
+            display: block;
+            font-size: 11px;
+            color: #45566f;
+            margin-bottom: 4px;
+        }
+
+        .info-item p {
+            font-size: 10px;
+            color: var(--muted);
             line-height: 1.6;
         }
 
-        @media (max-width: 600px) {
-            .grid {
+        /* RESULT */
+        .result-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 23px;
+            box-shadow: 0 8px 25px rgba(20,40,75,.05);
+            scroll-margin-top: 20px;
+        }
+
+        .result-card h2 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--navy);
+            font-size: 19px;
+            margin-bottom: 15px;
+        }
+
+        .prediction-value {
+            display: inline-block;
+            padding: 11px 18px;
+            background: #fff0f6;
+            color: #a32d73;
+            border-radius: 9px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 17px;
+            margin-bottom: 12px;
+        }
+
+        .result-description {
+            font-size: 11px;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .interpretation {
+            margin-top: 17px;
+            padding: 15px;
+            border-left: 3px solid var(--pink);
+            border-radius: 7px;
+            background: #f7f9fc;
+        }
+
+        .interpretation h3 {
+            color: var(--navy);
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .interpretation p {
+            font-size: 11px;
+            line-height: 1.8;
+            color: #64738a;
+        }
+
+        .error-message {
+            margin-top: 20px;
+            background: #fff0f0;
+            border: 1px solid #ffd0d0;
+            border-radius: 9px;
+            color: #b83232;
+            padding: 13px;
+            font-size: 11px;
+        }
+
+        /* DISCLAIMER */
+        .disclaimer {
+            margin-top: 22px;
+            background: #fff8ed;
+            border: 1px solid #f3e4c8;
+            padding: 15px 17px;
+            border-radius: 10px;
+            color: #826c47;
+            font-size: 10px;
+            line-height: 1.8;
+        }
+
+        .disclaimer strong {
+            color: #74552b;
+        }
+
+        footer {
+            text-align: center;
+            color: #9ba6b5;
+            font-size: 10px;
+            line-height: 1.8;
+            padding: 28px 10px 5px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1000px) {
+            .main {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 800px) {
+            .sidebar {
+                width: 70px;
+                padding: 25px 9px;
+            }
+
+            .brand {
+                justify-content: center;
+                padding: 0;
+            }
+
+            .brand-text,
+            .nav-label,
+            .nav-menu a span:not(.nav-icon),
+            .sidebar-footer {
+                display: none;
+            }
+
+            .nav-menu a {
+                justify-content: center;
+                padding: 13px 5px;
+            }
+
+            .main {
+                margin-left: 70px;
+            }
+
+            .content-grid {
                 grid-template-columns: 1fr;
             }
 
-            .container {
-                margin: 15px;
-                padding: 20px;
+            .right-panel {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .main {
+                padding: 18px 13px 30px;
+            }
+
+            .topbar h2 {
+                font-size: 15px;
+            }
+
+            .hero {
+                min-height: 340px;
+                padding: 25px 22px;
+            }
+
+            .hero-content {
+                max-width: 100%;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero h3 {
+                font-size: 12px;
+            }
+
+            .hero p {
+                font-size: 11px;
+            }
+
+            .hero-art {
+                width: 65%;
+                opacity: .35;
+            }
+
+            .hero-art::after {
+                background: linear-gradient(
+                    90deg,
+                    #10254b 0%,
+                    rgba(16,37,75,.35) 60%,
+                    transparent
+                );
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .right-panel {
+                grid-template-columns: 1fr;
+            }
+
+            .card {
+                padding: 18px;
             }
         }
     </style>
@@ -116,145 +670,321 @@
 
 <body>
 
-<header>
-    <h1>Heart Disease Prediction</h1>
-    <p>Klasifikasi Penyakit Jantung Menggunakan Decision Tree + GWO</p>
-</header>
-
-<main class="container">
-    <h2>Formulir Data Klinis</h2>
-    <p>Masukkan 13 parameter berikut untuk melakukan prediksi.</p>
-
-    <form method="POST">
-        <div class="grid">
-
-            <div>
-                <label>Age (Usia)</label>
-                <input type="number" name="age" min="1" max="120" step="any" required>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">♥</div>
+            <div class="brand-text">
+                <div class="brand-name">HeartCare AI</div>
+                <div class="brand-subtitle">HEART HEALTH PREDICTION</div>
             </div>
-
-            <div>
-                <label>Sex (Jenis Kelamin)</label>
-                <select name="sex" required>
-                    <option value="">Pilih</option>
-                    <option value="0">0 - Perempuan</option>
-                    <option value="1">1 - Laki-laki</option>
-                </select>
-            </div>
-
-            <div>
-                <label>Chest Pain Type (cp)</label>
-                <select name="cp" required>
-                    <option value="">Pilih</option>
-                    <option value="1">1 - Typical angina</option>
-                    <option value="2">2 - Atypical angina</option>
-                    <option value="3">3 - Non-anginal pain</option>
-                    <option value="4">4 - Asymptomatic</option>
-                </select>
-            </div>
-
-            <div>
-                <label>Resting Blood Pressure (trestbps)</label>
-                <input type="number" name="trestbps" min="1" step="any" required>
-            </div>
-
-            <div>
-                <label>Serum Cholesterol (chol)</label>
-                <input type="number" name="chol" min="1" step="any" required>
-            </div>
-
-            <div>
-                <label>Fasting Blood Sugar (fbs)</label>
-                <select name="fbs" required>
-                    <option value="">Pilih</option>
-                    <option value="0">0 - Tidak</option>
-                    <option value="1">1 - Ya</option>
-                </select>
-            </div>
-
-            <div>
-                <label>Resting ECG (restecg)</label>
-                <select name="restecg" required>
-                    <option value="">Pilih</option>
-                    <option value="0">0</option>
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                </select>
-            </div>
-
-            <div>
-                <label>Maximum Heart Rate (thalach)</label>
-                <input type="number" name="thalach" min="1" step="any" required>
-            </div>
-
-            <div>
-                <label>Exercise Induced Angina (exang)</label>
-                <select name="exang" required>
-                    <option value="">Pilih</option>
-                    <option value="0">0 - Tidak</option>
-                    <option value="1">1 - Ya</option>
-                </select>
-            </div>
-
-            <div>
-                <label>ST Depression (oldpeak)</label>
-                <input type="number" name="oldpeak" min="0" step="any" required>
-            </div>
-
-            <div>
-                <label>Slope</label>
-                <select name="slope" required>
-                    <option value="">Pilih</option>
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3">3</option>
-                </select>
-            </div>
-
-            <div>
-                <label>Number of Major Vessels (ca)</label>
-                <select name="ca" required>
-                    <option value="">Pilih</option>
-                    <option value="0">0</option>
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3">3</option>
-                </select>
-            </div>
-
-            <div>
-                <label>Thal</label>
-                <select name="thal" required>
-                    <option value="">Pilih</option>
-                    <option value="3">3 - Normal</option>
-                    <option value="6">6 - Fixed defect</option>
-                    <option value="7">7 - Reversible defect</option>
-                </select>
-            </div>
-
         </div>
 
-        <button type="submit">Prediksi Sekarang</button>
-    </form>
+        <div class="nav-label">MENU UTAMA</div>
 
-    {% if prediction %}
-    <div class="result">
-        <h3>Hasil Prediksi</h3>
-        <h2>{{ prediction }}</h2>
-        <p>Hasil klasifikasi berdasarkan model Decision Tree + GWO.</p>
-    </div>
-    {% endif %}
+        <nav class="nav-menu">
+            <a href="#home" class="active">
+                <span class="nav-icon">⌂</span>
+                <span>Home</span>
+            </a>
+            <a href="#about">
+                <span class="nav-icon">ⓘ</span>
+                <span>About</span>
+            </a>
+            <a href="#prediction">
+                <span class="nav-icon">♡</span>
+                <span>Prediction</span>
+            </a>
+            <a href="#how-it-works">
+                <span class="nav-icon">⚙</span>
+                <span>How It Works</span>
+            </a>
+            <a href="#contact">
+                <span class="nav-icon">✉</span>
+                <span>Contact</span>
+            </a>
+        </nav>
 
-    {% if error %}
-    <div class="error">{{ error }}</div>
-    {% endif %}
+        <div class="sidebar-footer">
+            HeartCare AI<br>
+            Heart Disease Prediction<br>
+            Team 16 — Rogue Volt
+        </div>
+    </aside>
 
-    <div class="note">
-        <strong>Disclaimer:</strong> Aplikasi ini merupakan demonstrasi akademik
-        untuk tugas besar Pemodelan dan Simulasi Data. Hasil prediksi bukan
-        diagnosis medis dan tidak menggantikan pemeriksaan tenaga kesehatan.
-    </div>
-</main>
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <small>Welcome to</small>
+                <h2>HeartCare AI Dashboard</h2>
+            </div>
+            <div class="status">
+                <span>●</span> Prediction System
+            </div>
+        </header>
+
+        <!-- HERO -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <div class="hero-tag">ARTIFICIAL INTELLIGENCE IN HEALTHCARE</div>
+
+                <h1>Heart Disease <span>Prediction</span></h1>
+
+                <h3>Klasifikasi Penyakit Jantung Menggunakan Decision Tree + GWO</h3>
+
+                <p>
+                    Masukkan data kesehatan Anda untuk memprediksi hasil
+                    klasifikasi berdasarkan model prediksi penyakit jantung.
+                </p>
+
+                <a href="#prediction" class="hero-button">
+                    Mulai Prediksi &nbsp; →
+                </a>
+            </div>
+
+            <div class="hero-art">
+                <img
+                    src="{{ url_for('static', filename='heartcare_benner.png') }}"
+                    alt="HeartCare AI Banner"
+                >
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="section-heading" id="about">
+            <div class="eyebrow">ABOUT HEART DISEASE</div>
+            <h2>Tentang Penyakit Jantung</h2>
+            <p>
+                Penyakit jantung merupakan kondisi yang berkaitan dengan
+                gangguan struktur maupun fungsi jantung. Berbagai faktor
+                kesehatan dapat berhubungan dengan kondisi tersebut.
+            </p>
+        </section>
+
+        <!-- FORM AND INFORMATION -->
+        <section class="content-grid" id="prediction">
+
+            <div class="card">
+                <div class="card-title">
+                    <div class="card-title-icon">♥</div>
+                    <div>
+                        <h3>Formulir Data Klinis</h3>
+                        <p>Masukkan 13 parameter berikut untuk melakukan prediksi.</p>
+                    </div>
+                </div>
+
+                <form method="POST" action="#result">
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="age">Age (Usia)</label>
+                            <input type="number" id="age" name="age" step="any"
+                                placeholder="Masukkan usia dalam tahun"
+                                value="{{ form_data.get('age', '') }}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="sex">Sex (Jenis Kelamin)</label>
+                            <select id="sex" name="sex" required>
+                                <option value="">Pilih kategori</option>
+                                <option value="0" {% if form_data.get('sex') == '0' %}selected{% endif %}>0 — Female</option>
+                                <option value="1" {% if form_data.get('sex') == '1' %}selected{% endif %}>1 — Male</option>
+                            </select>
+                        </div>
+
+                       <div class="form-group">
+    <label for="cp">Chest Pain Type (CP)</label>
+    <select id="cp" name="cp" required>
+        <option value="">Pilih kategori Chest Pain</option>
+        <option value="0">0 - Typical Angina (Nyeri dada khas angina)</option>
+        <option value="1">1 - Atypical Angina (Nyeri dada tidak khas)</option>
+        <option value="2">2 - Non-Anginal Pain (Nyeri dada bukan angina)</option>
+        <option value="3">3 - Asymptomatic (Tidak mengalami gejala nyeri dada)</option>
+    </select>
+</div>
+
+                        <div class="form-group">
+                            <label for="trestbps">Resting Blood Pressure</label>
+                            <input type="number" id="trestbps" name="trestbps" step="any"
+                                placeholder="Masukkan tekanan darah (mm Hg)"
+                                value="{{ form_data.get('trestbps', '') }}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="chol">Serum Cholesterol (Chol)</label>
+                            <input type="number" id="chol" name="chol" step="any"
+                                placeholder="Masukkan kadar kolesterol (mg/dl)"
+                                value="{{ form_data.get('chol', '') }}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="fbs">Fasting Blood Sugar (FBS)</label>
+                            <select id="fbs" name="fbs" required>
+                                <option value="">Pilih kategori</option>
+                                <option value="0" {% if form_data.get('fbs') == '0' %}selected{% endif %}>0 — False</option>
+                                <option value="1" {% if form_data.get('fbs') == '1' %}selected{% endif %}>1 — True</option>
+                            </select>
+                        </div>
+
+                       <div class="form-group">
+    <label for="restecg">Resting ECG (RestECG)</label>
+    <select id="restecg" name="restecg" required>
+        <option value="">Pilih kategori Resting ECG</option>
+        <option value="0">0 - Normal</option>
+        <option value="1">1 - ST-T Wave Abnormality</option>
+        <option value="2">2 - Left Ventricular Hypertrophy (LVH)</option>
+    </select>
+</div>
+
+                        <div class="form-group">
+                            <label for="thalach">Maximum Heart Rate (Thalach)</label>
+                            <input type="number" id="thalach" name="thalach" step="any"
+                                placeholder="Masukkan denyut jantung maksimum"
+                                value="{{ form_data.get('thalach', '') }}" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="exang">Exercise Induced Angina</label>
+                            <select id="exang" name="exang" required>
+                                <option value="">Pilih kategori</option>
+                                <option value="0" {% if form_data.get('exang') == '0' %}selected{% endif %}>0 — No</option>
+                                <option value="1" {% if form_data.get('exang') == '1' %}selected{% endif %}>1 — Yes</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="oldpeak">ST Depression (Oldpeak)</label>
+                            <input type="number" id="oldpeak" name="oldpeak" step="any"
+                                placeholder="Masukkan nilai oldpeak"
+                                value="{{ form_data.get('oldpeak', '') }}" required>
+                        </div>
+
+                        <div class="form-group">
+    <label for="slope">Slope (Kemiringan Segmen ST)</label>
+    <select id="slope" name="slope" required>
+        <option value="">Pilih kategori Slope</option>
+        <option value="0">0 - Upsloping (Menanjak)</option>
+        <option value="1">1 - Flat (Datar)</option>
+        <option value="2">2 - Downsloping (Menurun)</option>
+    </select>
+</div>
+
+                       <div class="form-group">
+    <label for="ca">Number of Major Vessels (CA)</label>
+    <select id="ca" name="ca" required>
+        <option value="">Pilih jumlah pembuluh darah</option>
+        <option value="0">0 - Tidak ada pembuluh darah utama yang terwarnai</option>
+        <option value="1">1 - Satu pembuluh darah utama</option>
+        <option value="2">2 - Dua pembuluh darah utama</option>
+        <option value="3">3 - Tiga pembuluh darah utama</option>
+    </select>
+</div>
+
+                       <div class="form-group">
+    <label for="thal">Thalassemia (Thal)</label>
+    <select id="thal" name="thal" required>
+        <option value="">Pilih kategori Thal</option>
+        <option value="3">3 - Normal</option>
+        <option value="6">6 - Fixed Defect (Kelainan tetap)</option>
+        <option value="7">7 - Reversible Defect (Kelainan yang dapat berubah)</option>
+    </select>
+</div>
+
+                    </div>
+
+                    <button type="submit" class="submit-button">
+                        ✦ &nbsp; Prediksi Sekarang
+                    </button>
+                </form>
+            </div>
+
+            <!-- INFORMATION PANEL -->
+            <div class="right-panel">
+
+                <div class="info-dark" id="how-it-works">
+                    <div class="eyebrow">HEALTH AWARENESS</div>
+                    <h3>Pentingnya Menjaga Kesehatan Jantung</h3>
+                    <p>
+                        Menjaga pola hidup sehat seperti berolahraga rutin,
+                        mengonsumsi makanan bergizi, dan mengelola stres
+                        merupakan bagian penting dalam menjaga kesehatan jantung.
+                    </p>
+                </div>
+
+                <div class="info-white">
+                    <h3>How It Works</h3>
+
+                    <div class="info-item">
+                        <div class="icon">①</div>
+                        <div>
+                            <strong>Input Data</strong>
+                            <p>Masukkan 13 parameter klinis sebagai input model.</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="icon">②</div>
+                        <div>
+                            <strong>Data Processing</strong>
+                            <p>Sistem memproses data menggunakan preprocessing yang telah dilatih.</p>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="icon">③</div>
+                        <div>
+                            <strong>Prediction</strong>
+                            <p>Model menghasilkan kelas klasifikasi berdasarkan input.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- RESULT -->
+        {% if prediction is not none %}
+        <section class="result-card" id="result">
+            <h2>Hasil Prediksi</h2>
+
+            <div class="prediction-value">{{ prediction }}</div>
+
+            <p class="result-description">
+                Hasil klasifikasi berdasarkan model Decision Tree + GWO.
+            </p>
+
+            <div class="interpretation">
+                <h3>Interpretasi Hasil</h3>
+                <p>{{ interpretation }}</p>
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- ERROR -->
+        {% if error %}
+        <div class="error-message">
+            <strong>Input tidak valid:</strong> {{ error }}
+        </div>
+        {% endif %}
+
+        <!-- DISCLAIMER -->
+        <section class="disclaimer">
+            <strong>Disclaimer:</strong>
+            Sistem merupakan aplikasi klasifikasi berbasis Machine Learning
+            untuk keperluan edukasi dan demonstrasi. Hasil prediksi bukan
+            diagnosis medis dan tidak menggantikan pemeriksaan maupun
+            konsultasi dengan tenaga kesehatan profesional.
+        </section>
+
+        <footer id="contact">
+            <strong>HeartCare AI | Decision Tree + GWO</strong><br>
+            Demonstrasi Aplikasi Machine Learning untuk Prediksi Penyakit Jantung.<br>
+            Developed by Team 16 — Rogue Volt.
+        </footer>
+
+    </main>
 
 </body>
 </html>

@@ -21,6 +21,7 @@ target_names = bundle["target_names"]
 @app.route("/", methods=["GET", "POST"])
 def index():
     prediction = None
+    interpretation = None
     error = None
     form_data = {}
 
@@ -40,7 +41,33 @@ def index():
 
             processed_data = preprocessor.transform(input_df)
             result = int(model.predict(processed_data)[0])
+
             prediction = target_names[result]
+
+            # Interpretasi berdasarkan kelas prediksi
+            if result == 0:
+                interpretation = (
+                    "Berdasarkan kombinasi parameter yang dimasukkan, "
+                    "model Decision Tree + GWO mengklasifikasikan data "
+                    "ke dalam kelas 0 (Tidak Terindikasi). "
+                    "Artinya, pola data tersebut termasuk kategori "
+                    "Tidak Terindikasi menurut model."
+                )
+
+            elif result == 1:
+                interpretation = (
+                    "Berdasarkan kombinasi parameter yang dimasukkan, "
+                    "model Decision Tree + GWO mengklasifikasikan data "
+                    "ke dalam kelas 1 (Terindikasi). "
+                    "Artinya, pola data tersebut termasuk kategori "
+                    "Terindikasi menurut model."
+                )
+
+            else:
+                interpretation = (
+                    "Model menghasilkan kelas klasifikasi "
+                    "yang belum memiliki interpretasi khusus."
+                )
 
         except (ValueError, KeyError) as e:
             error = f"Input tidak valid: {e}"
@@ -49,6 +76,7 @@ def index():
         "index.html",
         feature_names=feature_names,
         prediction=prediction,
+        interpretation=interpretation,
         error=error,
         form_data=form_data
     )
